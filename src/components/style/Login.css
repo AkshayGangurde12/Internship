@@ -1,0 +1,214 @@
+/* Main container */
+.react-tel-input {
+  width: 100% !important;
+  position: relative;
+  font-family: sans-serif;
+}
+
+/* Flag + dial code */
+.react-tel-input .flag-dropdown {
+  position: absolute !important;
+  left: 0;
+  top: 0;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #fff !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 0.5rem 0 0 0.5rem !important;
+  height: 48px !important;
+  padding: 0 8px !important;
+  cursor: pointer;
+  box-sizing: border-box;
+  z-index: 10;
+}
+
+/* Dial code next to flag */
+.react-tel-input .selected-flag .dial-code {
+  margin-left: 4px !important;
+  font-weight: 500;
+  color: black !important;
+}
+
+/* Phone input */
+.react-tel-input .form-control {
+  width: 100% !important;
+  height: 48px !important;
+  padding-left: 72px !important; /* space for flag */
+  padding-right: 12px !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 0.5rem !important;
+  font-size: 16px !important;
+  color: black !important;
+  outline: none !important;
+  box-sizing: border-box;
+  background: #fff !important;
+}
+
+/* Dropdown container for the phone input country list */
+.react-tel-input .country-list {
+  position: absolute !important;
+  top: 100% !important;
+  left: 0 !important;
+  right: -50px !important;
+  width: calc(100% + 190px) !important;
+  max-height: 180px !important;
+  overflow-y: auto !important;
+  background: #fff !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 
+              0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+  margin-top: 4px !important;
+  z-index: 50 !important;
+  
+  /* Hide scrollbar completely */
+  scrollbar-width: none !important; /* Firefox */
+  -ms-overflow-style: none !important; /* Internet Explorer 10+ */
+}
+
+/* Hide webkit scrollbar completely */
+.react-tel-input .country-list::-webkit-scrollbar {
+  display: none !important; /* Safari and Chrome */
+  width: 0px !important;
+  background: transparent !important;
+}
+
+/* Search input container */
+.react-tel-input .country-list .search-box {
+  position: relative !important;
+  padding: 8px 12px !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  background: #f9fafb !important;
+}
+
+/* Update your CSS to target the custom search class */
+.phone-search input {
+  width: 100% !important;
+  padding: 8px 12px 8px 36px !important; /* Left padding for icon */
+  font-size: 14px !important;
+  color: #000000 !important; /* Black color for text */
+  border: 1px solid #d1d5db !important;
+  border-radius: 0.375rem !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+  background: #ffffff !important;
+  transition: border-color 0.15s ease !important;
+}
+
+/* Also keep the original for fallback */
+.react-tel-input .country-list .search-box input {
+  width: 100% !important;
+  padding: 8px 12px 8px 36px !important;
+  font-size: 14px !important;
+  color: #000000 !important; /* Black color for text */
+  border: 1px solid #d1d5db !important;
+  border-radius: 0.375rem !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+  background: #ffffff !important;
+  transition: border-color 0.15s ease !important;
+}
+
+/* Search input */
+.react-tel-input .country-list .search-box input {
+  width: 100% !important;
+  padding: 8px 12px 8px 36px !important; /* Left padding for icon */
+  font-size: 14px !important;
+  color: #000000 !important; /* Changed from #374151 to black */
+  border: 1px solid #d1d5db !important;
+  border-radius: 0.375rem !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+  background: #ffffff !important;
+  transition: border-color 0.15s ease !important;
+}
+
+.react-tel-input .country-list .search-box input:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 1px #3b82f6 !important;
+}
+
+/* Search icon - properly positioned */
+.react-tel-input .country-list .search-box::before {
+  content: "🔍" !important;
+  position: absolute !important;
+  left: 20px !important; /* Adjusted position */
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  font-size: 14px !important;
+  color: #9ca3af !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+
+/* Each country item in dropdown */
+.react-tel-input .country-list .country {
+  display: flex !important;
+  align-items: center !important;
+  padding: 10px 12px !important;
+  font-size: 14px !important;
+  color: #374151 !important;
+  cursor: pointer !important;
+  transition: background-color 0.15s ease !important;
+  border: none !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Hover effect for countries */
+.react-tel-input .country-list .country:hover {
+  background-color: #f3f4f6 !important;
+}
+
+/* Selected/highlighted country */
+.react-tel-input .country-list .country.highlight {
+  background-color: #dbeafe !important;
+  color: #1d4ed8 !important;
+}
+
+/* Country flag in dropdown */
+.react-tel-input .country-list .country .flag {
+  margin-right: 12px !important;
+  flex-shrink: 0 !important;
+  width: 20px !important;
+  height: 15px !important;
+}
+
+/* Country name */
+.react-tel-input .country-list .country .country-name {
+  flex: 1 !important;
+  margin-right: 8px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+/* Dial code in dropdown */
+.react-tel-input .country-list .country .dial-code {
+  color: #6b7280 !important;
+  font-size: 13px !important;
+  flex-shrink: 0 !important;
+  font-weight: 500 !important;
+}
+
+/* Adjust selected flag vertically */
+.react-tel-input .selected-flag {
+  display: flex !important;
+  align-items: center !important;
+  height: 100% !important;
+}
+
+/* No results message styling */
+.react-tel-input .country-list .no-entries-message {
+  padding: 16px 12px !important;
+  text-align: center !important;
+  color: #6b7280 !important;
+  font-size: 14px !important;
+  font-style: italic !important;
+}
+
+/* Ensure proper spacing for all elements */
+.react-tel-input .country-list * {
+  box-sizing: border-box !important;
+}
